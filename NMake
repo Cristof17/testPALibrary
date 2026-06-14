@@ -1,0 +1,896 @@
+build: $(designs) preprocess assemble
+compile: $(assemblies)
+preprocess: $(sources)
+# build: preprocess compile assemble link_windows
+# preprocess: $(sources)
+assemble: $(objects)
+# link_windows: $(objects)
+#   $(LD) $(objects) -o filiename.library
+# link_macos: $(objects)
+# link_linux: $(objects)
+#build: preprocess assemble compile
+all: $(sources) build
+#SUBDIRS= src src/Iterator src/Builder src/Adapter src/Arraylist
+#bar := $(foo:.c=.obj)
+#bindir=bin
+srcdir=src
+#includedir=include
+#CFLAGS+=-I$(abspath $(includedir))
+#CFLAGS+=-I$(abspath $(includedir)/Builder)
+#CFLAGS+=-I$(abspath $(includedir)/Iterator)
+#CFLAGS+=-I$(abspath $(includedir)/ArrayList)
+#CFLAGS+=-I$(abspath $(includedir)/Adapter)
+#CPPFLAGS+=-Iinclude
+libdir=obj obj/Adapter obj/Iterator obj/ArrayList obj/Builder obj/PA obj/BFS
+CFLAGS=/Iinclude
+#datadir=dat
+#infodir=info
+#mandir=man
+#export CPATH
+#export CFLAGS
+#export include
+#all: 
+#   $(objects)
+#   @echo "end of compile $(pwd)"
+#   @echo "end of all $(pwd)"
+#   @echo "end of assemble $(pwd)"
+#all: installdirs preprocess compile assemble
+#installdirs: 
+#//build
+#$(objects)
+INCLUDE_DIR=C:\Users\AdministratorUser\source\repos\PALibrary\include
+SRC_DIR=C:\Users\AdministratorUser\source\repos\PALibrary\src
+OBJ_DIR=C:\Users\AdministratorUser\source\repos\PALibrary\obj
+designs=$(SRC_DIR)\Input.c \
+    $(SRC_DIR)\Algorithm.c \
+    $(SRC_DIR)\BFS\Procedure.c \
+    $(SRC_DIR)\PA\Input.c \
+    $(SRC_DIR)\PA\Output.c \
+    $(SRC_DIR)\BFS\Record.c \
+    $(SRC_DIR)\Output.c \
+    $(SRC_DIR)\PA\Data.c \
+    $(SRC_DIR)\PA\Destination.c \
+    $(SRC_DIR)\PA\Tree.c \
+    $(SRC_DIR)\PA\Data.c \
+    $(SRC_DIR)\PA\List.c \
+    $(SRC_DIR)\PA\Link.c \
+    $(SRC_DIR)\PA\Arrow.c \
+    $(SRC_DIR)\PA\Element.c \
+    $(SRC_DIR)\PA\Count.c \
+    $(SRC_DIR)\PA\Pair.c \
+    $(SRC_DIR)\PA\Result.c \
+    $(SRC_DIR)\PA\Series.c \
+    $(SRC_DIR)\PA\Status.c \
+    $(SRC_DIR)\PA\Feature.c \
+    $(SRC_DIR)\PA\Value.c \
+    $(SRC_DIR)\PA\Resource.c \
+    $(SRC_DIR)\Builder\Director.c \
+    $(SRC_DIR)\Builder\Builder.c \
+    $(SRC_DIR)\Builder\Product.c \
+    $(SRC_DIR)\Builder\ConcreteBuilder.c \
+    $(SRC_DIR)\PA\NormalTree.c \
+    $(SRC_DIR)\PA\TransposeTree.c \
+    $(SRC_DIR)\Adapter\Client.c \
+    $(SRC_DIR)\Adapter\Target.c \
+    $(SRC_DIR)\Adapter\Adapter.c \
+    $(SRC_DIR)\Adapter\Adaptee.c \
+    $(SRC_DIR)\PA\PADrawingEditor.c \
+    $(SRC_DIR)\PA\PALine.c \
+    $(SRC_DIR)\PA\PAShape.c \
+    $(SRC_DIR)\PA\PATextView.c \
+    $(SRC_DIR)\ArrayList\ArrayList.c \
+    $(SRC_DIR)\ArrayList\ArrayListPosition.c \
+    $(SRC_DIR)\Iterator\Client.c \
+    $(SRC_DIR)\Iterator\ConcreteIterator.c \
+    $(SRC_DIR)\Iterator\Iterator.c \
+    $(SRC_DIR)\Iterator\ConcreteAggregate.c
+    
+objects= $(OBJ_DIR)\Input.obj \
+    $(OBJ_DIR)\Algorithm.obj \
+    $(OBJ_DIR)\BFS\Procedure.obj \
+    $(OBJ_DIR)\PA\Input.obj \
+    $(OBJ_DIR)\PA\Output.obj \
+    $(OBJ_DIR)\BFS\Record.obj \
+    $(OBJ_DIR)\Output.obj \
+    $(OBJ_DIR)\PA\Data.obj \
+    $(OBJ_DIR)\PA\Destination.obj \
+    $(OBJ_DIR)\PA\Tree.obj \
+    $(OBJ_DIR)\PA\List.obj \
+    $(OBJ_DIR)\PA\Status.obj \
+    $(OBJ_DIR)\PA\Link.obj \
+    $(OBJ_DIR)\PA\Arrow.obj \
+    $(OBJ_DIR)\PA\Element.obj \
+    $(OBJ_DIR)\PA\Count.obj \
+    $(OBJ_DIR)\PA\Pair.obj \
+    $(OBJ_DIR)\PA\Result.obj \
+    $(OBJ_DIR)\PA\Series.obj \
+    $(OBJ_DIR)\PA\Feature.obj \
+    $(OBJ_DIR)\PA\Value.obj \
+    $(OBJ_DIR)\PA\Resource.obj \
+    $(OBJ_DIR)\Builder\Director.obj \
+    $(OBJ_DIR)\Builder\Builder.obj \
+    $(OBJ_DIR)\Builder\Product.obj \
+    $(OBJ_DIR)\Builder\ConcreteBuilder.obj \
+    $(OBJ_DIR)\PA\NormalTree.obj \
+    $(OBJ_DIR)\PA\TransposeTree.obj \
+    $(OBJ_DIR)\Adapter\Client.obj \
+    $(OBJ_DIR)\Adapter\Target.obj \
+    $(OBJ_DIR)\Adapter\Adapter.obj \
+    $(OBJ_DIR)\Adapter\Adaptee.obj \
+    $(OBJ_DIR)\PA\PADrawingEditor.obj \
+    $(OBJ_DIR)\PA\PALine.obj \
+    $(OBJ_DIR)\PA\PAShape.obj \
+    $(OBJ_DIR)\PA\PATextView.obj \
+    $(OBJ_DIR)\ArrayList\ArrayList.obj \
+    $(OBJ_DIR)\ArrayList\ArrayListPosition.obj \
+    $(OBJ_DIR)\Iterator\Client.obj \
+    $(OBJ_DIR)\Iterator\ConcreteIterator.obj \
+    $(OBJ_DIR)\Iterator\Iterator.obj \
+    $(OBJ_DIR)\Iterator\ConcreteAggregate.obj
+    
+assemblies= $(SRC_DIR)\Input.asm \
+    $(SRC_DIR)\Algorithm.asm \
+    $(SRC_DIR)\BFS\Procedure.asm \
+    $(SRC_DIR)\PA\Input.asm \
+    $(SRC_DIR)\PA\Output.asm \
+    $(SRC_DIR)\BFS\Record.asm \
+    $(SRC_DIR)\Output.asm \
+    $(SRC_DIR)\PA\Tree.asm \
+    $(SRC_DIR)\PA\Data.asm \
+    $(SRC_DIR)\PA\Destination.asm \
+    $(SRC_DIR)\PA\List.asm \
+    $(SRC_DIR)\PA\Link.asm \
+    $(SRC_DIR)\PA\Arrow.asm \
+    $(SRC_DIR)\PA\Element.asm \
+    $(SRC_DIR)\PA\Count.asm \
+    $(SRC_DIR)\PA\Pair.asm \
+    $(SRC_DIR)\PA\Result.asm \
+    $(SRC_DIR)\PA\Series.asm \
+    $(SRC_DIR)\PA\Feature.asm \
+    $(SRC_DIR)\PA\Value.asm \
+    $(SRC_DIR)\PA\Resource.asm \
+    $(SRC_DIR)\Builder\Director.asm \
+    $(SRC_DIR)\Builder\Builder.asm \
+    $(SRC_DIR)\Builder\Product.asm \
+    $(SRC_DIR)\Builder\ConcreteBuilder.asm \
+    $(SRC_DIR)\PA\NormalTree.asm \
+    $(SRC_DIR)\PA\TransposeTree.asm \
+    $(SRC_DIR)\Adapter\Client.asm \
+    $(SRC_DIR)\Adapter\Target.asm \
+    $(SRC_DIR)\Adapter\Adapter.asm \
+    $(SRC_DIR)\Adapter\Adaptee.asm \
+    $(SRC_DIR)\PA\PADrawingEditor.asm \
+    $(SRC_DIR)\PA\PALine.asm \
+    $(SRC_DIR)\PA\PAShape.asm \
+    $(SRC_DIR)\PA\PATextView.asm \
+    $(SRC_DIR)\ArrayList\ArrayList.asm \
+    $(SRC_DIR)\ArrayList\ArrayListPosition.asm \
+    $(SRC_DIR)\Iterator\Client.asm \
+    $(SRC_DIR)\Iterator\ConcreteIterator.asm \
+    $(SRC_DIR)\Iterator\Iterator.asm \
+    $(SRC_DIR)\Iterator\ConcreteAggregate.asm
+$(SRC_DIR)\Input.c: $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Algorithm.c: $(INCLUDE_DIR)\Algorithm.h $(INCLUDE_DIR)\defs.h 
+$(SRC_DIR)\BFS\Procedure.c: $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Input.c: $(INCLUDE_DIR)\PA\Input.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Output.c:  $(INCLUDE_DIR)\PAOutput.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\BFS\Record.c: $(INCLUDE_DIR)\BFS\Record.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Output.c: $(INCLUDE_DIR)\Output.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Data.c: $(INCLUDE_DIR)\PA\Data.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Destination.c: $(INCLUDE_DIR)\PA\Destination.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Tree.c: $(INCLUDE_DIR)\PA\Tree.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\List.c: $(INCLUDE_DIR)\PA\List.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Link.c: $(INCLUDE_DIR)\PA\Link.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Arrow.c: $(INCLUDE_DIR)\PA\Arrow.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Element.c: $(INCLUDE_DIR)\PA\Element.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Count.c: $(INCLUDE_DIR)\PA\Count.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Pair.c: $(INCLUDE_DIR)\PA\Pair.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Result.c:  $(INCLUDE_DIR)\PA\Result.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Series.c: $(INCLUDE_DIR)\PA\Series.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Status.c : $(INCLUDE_DIR)\PA\Status.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Feature.c:  $(INCLUDE_DIR)\PA\Feature.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Value.c: $(INCLUDE_DIR)\PA\Value.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\Resource.c: $(INCLUDE_DIR)\PA\Resource.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Builder\Director.c: $(INCLUDE_DIR)\Builder\Director.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Builder\Builder.c: $(INCLUDE_DIR)\Builder\Builder.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Builder\Product.c:
+$(SRC_DIR)\Builder\ConcreteBuilder.c:
+$(SRC_DIR)\PA\NormalTree.c: $(INCLUDE_DIR)\PA\NormalTree.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\TransposeTree.c: $(INCLUDE_DIR)\PA\TransposeTree.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Adapter\Client.c: $(INCLUDE_DIR)\Adapter\Client.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Adapter\Target.c: $(INCLUDE_DIR)\Adapter\Target.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Adapter\Adapter.c: $(INCLUDE_DIR)\Adapter\Adapter.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Adapter\Adaptee.c: $(INCLUDE_DIR)\Adapter\Adaptee.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\PADrawingEditor.c:  $(INCLUDE_DIR)\PA\PADrawingEditor.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\PALine.c: $(INCLUDE_DIR)\PA\PALine.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\PAShape.c: $(INCLUDE_DIR)\PA\PAShape.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\PA\PATextView.c:  $(INCLUDE_DIR)\PA/PATextView.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\ArrayList\ArrayList.c: $(INCLUDE_DIR)\ArrayList\ArrayList.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\ArrayList\ArrayListPosition.c:  $(INCLUDE_DIR)\ArrayList\ArrayListPosition.h $(INCLUDE_DIR)\defs.h $(INCLUDE_DIR)\types.h
+$(SRC_DIR)\Iterator\Client.c: $(INCLUDE_DIR)\Iterator\Client.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Iterator\ConcreteIterator.c: $(INCLUDE_DIR)\Iterator\ConcreteIterator.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Iterator\Iterator.c: $(INCLUDE_DIR)/Iterator\Iterator.h $(INCLUDE_DIR)\defs.h
+$(SRC_DIR)\Iterator\ConcreteAggregate.c:  $(INCLUDE_DIR)\Iterator\ConcreteAggregate.h $(INCLUDE_DIR)\defs.h
+
+sources=$(SRC_DIR)\Input.asm \
+    $(SRC_DIR)\Algorithm.asm \
+    $(SRC_DIR)\BFS\Procedure.asm \
+    $(SRC_DIR)\PA\Input.asm \
+    $(SRC_DIR)/PA\Output.asm \
+    $(SRC_DIR)/BFS\Record.asm \
+    $(SRC_DIR)\Output.asm \
+    $(SRC_DIR)\PA\Data.asm \
+    $(SRC_DIR)\PA\Destination.asm \
+    $(SRC_DIR)\PA\Tree.asm \
+    $(SRC_DIR)\PA\Data.asm \
+    $(SRC_DIR)\PA\List.asm \
+    $(SRC_DIR)\PA\Link.asm \
+    $(SRC_DIR)\PA\Arrow.asm \
+    $(SRC_DIR)\PA\Element.asm \
+    $(SRC_DIR)\PA\Count.asm \
+    $(SRC_DIR)\PA\Pair.asm \
+    $(SRC_DIR)\PA\Result.asm \
+    $(SRC_DIR)\PA\Series.asm \
+    $(SRC_DIR)\PA\Status.asm \
+    $(SRC_DIR)\PA\Feature.asm \
+    $(SRC_DIR)\PA\Value.asm \
+    $(SRC_DIR)\PA\Resource.asm \
+    $(SRC_DIR)\Builder\Director.asm \
+    $(SRC_DIR)\Builder\Builder.asm \
+    $(SRC_DIR)\Builder\Product.asm \
+    $(SRC_DIR)\Builder\ConcreteBuilder.asm \
+    $(SRC_DIR)\PA\NormalTree.asm \
+    $(SRC_DIR)\PA\TransposeTree.asm \
+    $(SRC_DIR)\Adapter\Client.asm \
+    $(SRC_DIR)\Adapter\Target.asm \
+    $(SRC_DIR)\Adapter\Adapter.asm \
+    $(SRC_DIR)\Adapter\Adaptee.asm \
+    $(SRC_DIR)\PA\PADrawingEditor.asm \
+    $(SRC_DIR)\PA\PALine.asm \
+    $(SRC_DIR)\PA\PAShape.asm \
+    $(SRC_DIR)\PA\PATextView.asm \
+    $(SRC_DIR)\ArrayList\ArrayList.asm \
+    $(SRC_DIR)\ArrayList\ArrayListPosition.asm \
+    $(SRC_DIR)\Iterator\Client.asm \
+    $(SRC_DIR)\Iterator\ConcreteIterator.asm \
+    $(SRC_DIR)\Iterator\Iterator.asm \
+    $(SRC_DIR)\Iterator\ConcreteAggregate.asm
+    
+$(SRC_DIR)\Input.cpp : $(SRC_DIR)\Input.c
+    $(CC) $(CFLAGS) /E $< $@
+$(SRC_DIR)\Algorithm.cpp : $(SRC_DIR)Algorithm.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\BFS\Procedure.cpp : $(SRC_DIR)\BFS\Procedure.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Input.cpp : $(SRC_DIR)\PA\Input.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Output.cpp : $(SRC_DIR)\PA\Output.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\BFS\Record.cpp : $(SRC_DIR)\BFS\Record.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Output.cpp : $(SRC_DIR)\Output.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Data.cpp : $(SRC_DIR)\PA\Data.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Destination.cpp : $(SRC_DIR)\PA\Destination.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Tree.cpp : $(SRC_DIR)/PA\Tree.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\List.cpp : $(SRC_DIR)\PA\List.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Link.cpp : $(SRC_DIR)\PA\Link.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Arrow.cpp : $(SRC_DIR)\PA\Arrow.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Element.cpp : $(SRC_DIR)\PA\Element.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Count.cpp : $(SRC_DIR)\PA\Count.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Pair.cpp : $(SRC_DIR)\PA\Pair.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Result.cpp : $(SRC_DIR)\PA\Result.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Series.cpp : $(SRC_DIR)\PA\Series.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Status.cpp : $(SRC_DIR)\PA\Status.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Feature.cpp : $(SRC_DIR)\PA\Feature.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Value.cpp : $(SRC_DIR)\PA\Value.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\Resource.cpp : $(SRC_DIR)\PA\Resource.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Bulder\Director.cpp : $(SRC_DIR)\Builder\Director.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Builder\Builder.cpp : $(SRC_DIR)\Builder\Builder.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Builder\Product.cpp : $(SRC_DIR)\Builder\Product.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Builder\ConcreteBuilder.cpp : $(SRC_DIR)\Builder\ConcreteBuilder.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\NormalTree.cpp : $(SRC_DIR)\PA\NormalTree.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\TransposeTree.cpp : $(SRC_DIR)\PA\TransposeTree.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Adapter\Client.cpp : $(SRC_DIR)\Adapter\Client.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Adapter\Target.cpp : $(SRC_DIR)\Adapter\Target.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Adapter\Adapter.cpp : $(SRC_DIR)\Adapter\Adapter.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Adapter\Adaptee.cpp : $(SRC_DIR)\Adapter\Adaptee.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\PADrawingEditor.cpp : $(SRC_DIR)\PA\PADrawingEditor.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\PALine.cpp : $(SRC_DIR)\PA\PALine.c
+    $(CC) $(CPPFLAGS) /E $< > $@
+$(SRC_DIR)\PA\PAShape.cpp : $(SRC_DIR)\PA\PAShape.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\PA\PATextView.cpp : $(SRC_DIR)\PA\PATextView.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\ArrayList\ArrayList.cpp : $(SRC_DIR)\ArrayList\ArrayList.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\ArrayList\ArrayListPosition.cpp : $(SRC_DIR)\ArrayList\ArrayListPosition.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Iterator\Client.cpp : $(SRC_DIR)\Iterator\Client.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Iterator\ConcreteIterator.cpp : $(SRC_DIR)\Iterator\ConcreteIterator.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Iterator\Iterator.cpp : $(SRC_DIR)\Iterator\Iterator.c
+    $(CC) $(CFLAGS) /E $< > $@
+$(SRC_DIR)\Iterator\ConcreteAggregate.cpp : $(SRC_DIR)\Iterator\ConcreteAggregate.c
+    $(CC) $(CFLAGS) /E $< > $@
+
+$(SRC_DIR)\Input.asm: $(SRC_DIR)\Input.cpp
+	$(CC) $(CFLAGS) /c $<
+$(SRC_DIR)\Algorithm.asm: $(SRC_DIR)\Algorithm.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\BFS\Procedure.asm: $(SRC_DIR)\BFS\Procedure.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Input.asm: $(SRC_DIR)\PA\Input.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Output.asm: $(SRC_DIR)\PA\Output.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\BFS\Record.asm: $(SRC_DIR)\BFS\Record.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Output.asm: $(SRC_DIR)\Output.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Destination.asm : $(SRC_DIR)\PA\Destination.cpp
+	$(CC) -S $< -o $@
+#asm/PA/Data.asm: $(SRC_DIR)\PA\Data.c
+#   $(CC) $(CFLAGS) -S $< -o $@
+$(SRC_DIR)\PA\Tree.asm: $(SRC_DIR)\PA\Tree.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Data.asm: $(SRC_DIR)\PA\Data.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\List.asm: $(SRC_DIR)\PA\List.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Link.asm: $(SRC_DIR)\PA\Link.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Arrow.asm: $(SRC_DIR)\PA\Arrow.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Element.asm: $(SRC_DIR)\PA\Element.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Count.asm: $(SRC_DIR)\PA\Count.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Pair.asm: $(SRC_DIR)\PA\Pair.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Result.asm: $(SRC_DIR)\PA\Result.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Series.asm: $(SRC_DIR)\PA\Series.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Feature.asm: $(SRC_DIR)\PA\Feature.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Value.asm: $(SRC_DIR)\PA\Value.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Resource.asm: $(SRC_DIR)/PA/Resource.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Builder\Director.asm: $(SRC_DIR)\Builder\Director.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Builder\Builder.asm: $(SRC_DIR)\Builder\Builder.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Builder\Product.asm: $(SRC_DIR)\Builder\Product.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Builder\ConcreteBuilder.asm: $(SRC_DIR)\Builder\ConcreteBuilder.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\NormalTree.asm: $(SRC_DIR)\PA\NormalTree.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\TransposeTree.asm: $(SRC_DIR)\PA\TransposeTree.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\Status.asm: $(SRC_DIR)\PA\Status.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Adapter\Client.asm: $(SRC_DIR)\Adapter\Client.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Adapter\Target.asm: $(SRC_DIR)\Adapter\Target.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Adapter\Adapter.asm: $(SRC_DIR)\Adapter\Adapter.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Adapter\Adaptee.asm: $(SRC_DIR)\Adapter\Adaptee.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\PADrawingEditor.asm: $(SRC_DIR)\PA\PADrawingEditor.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\PALine.asm: $(SRC_DIR)\PA\PALine.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\PAShape.asm: $(SRC_DIR)\PA\PAShape.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\PA\PATextView.asm: $(SRC_DIR)\PA\PATextView.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\ArrayList\ArrayList.asm: $(SRC_DIR)\ArrayList\ArrayList.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\ArrayList\ArrayListPosition.asm: $(SRC_DIR)\ArrayList\ArrayListPosition.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Iterator\Client.asm: $(SRC_DIR)\Iterator\Client.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Iterator/ConcreteIterator.asm: $(SRC_DIR)\Iterator\ConcreteIterator.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Iterator\Iterator.asm: $(SRC_DIR)\Iterator\Iterator.cpp
+	$(CC) -S $< -o $@
+$(SRC_DIR)\Iterator\ConcreteAggregate.asm: $(SRC_DIR)\Iterator\ConcreteAggregate.cpp
+	$(CC)  -S $< -o $@
+
+$(OBJ_DIR)\Input.obj: $(SRC_DIR)\Input.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Algorithm.obj: $(SRC_DIR)\Algorithm.c 
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\BFS\Procedure.obj: $(SRC_DIR)\BFS\Procedure.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Input.obj: $(SRC_DIR)\PA\Input.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Output.obj: $(SRC_DIR)\PA\Output.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\BFS\Record.obj:$(SRC_DIR)\BFS\Record.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Output.obj: $(SRC_DIR)\Output.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Value.obj: $(SRC_DIR)\PA\Value.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Data.obj: $(SRC_DIR)\PA\Data.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Tree.obj: $(SRC_DIR)\PA\Tree.c
+	$(CC) $(CFLAGS) /c $<
+#obj/PAIndex.obj: $(SRC_DIR)/PAIndex.c include\PAIndex.h include\defs.h
+#   $(CC) -c $(CFLAGS) $< -o $@
+$(OBJ_DIR)\PA\List.obj: $(SRC_DIR)\PA\List.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Link.obj: $(SRC_DIR)\PA\Link.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Arrow.obj: $(SRC_DIR)\PA\Arrow.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Element.obj: $(SRC_DIR)\PA\Element.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Count.obj: $(SRC_DIR)\PA\Count.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Pair.obj: $(SRC_DIR)\PA\Pair.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Result.obj: $(SRC_DIR)\PA\Result.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Series.obj: $(SRC_DIR)\PA\Series.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Status.obj: $(SRC_DIR)\PA\Status.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Feature.obj: $(SRC_DIR)\PA\Feature.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Destination.obj : $(SRC_DIR)\PA\Destination.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\Resource.obj: $(SRC_DIR)\PA\Resource.c
+	$(CC) $(CFLAGS) /c $<
+#obj/PA/Value.obj: $(SRC_DIR)/PA/Value.c include\PA\Value.h include/defs.h
+#   $(CC) -c $(CFLAGS) $< -o $@
+$(OBJ_DIR)\Builder\Product.obj: $(SRC_DIR)\Builder\Product.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Builder\ConcreteBuilder.obj: $(SRC_DIR)\Builder\ConcreteBuilder.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Builder\Director.obj: $(SRC_DIR)\Builder\Director.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Builder\Builder.obj: $(SRC_DIR)\Builder\Builder.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\NormalTree.obj: $(SRC_DIR)\PA\NormalTree.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\TransposeTree.obj: $(SRC_DIR)\PA\TransposeTree.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Adapter\Client.obj: $(SRC_DIR)\Adapter\Client.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Adapter\Target.obj: $(SRC_DIR)\Adapter\Target.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Adapter\Adapter.obj: $(SRC_DIR)\Adapter\Adapter.c
+    $(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Adapter\Adaptee.obj: $(SRC_DIR)\Adapter\Adaptee.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\PADrawingEditor.obj: $(SRC_DIR)\PA\PADrawingEditor.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\PALine.obj: $(SRC_DIR)\PA\PALine.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\PAShape.obj: $(SRC_DIR)\PA\PAShape.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\PA\PATextView.obj: $(SRC_DIR)\PA\PATextView.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\ArrayList\ArrayList.obj: $(SRC_DIR)\ArrayList\ArrayList.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\ArrayList\ArrayListPosition.obj : $(SRC_DIR)\ArrayList\ArrayListPosition.c
+	$(CC) $(CFLAGS) /c $<
+#obj/ArrayList/ArrayListObject.obj : $(SRC_DIR)\ArrayList\ArrayListObject.c include\ArrayList\ArrayListObject.h include\types.h include\defs.h
+#   $(CC) /c $(CFLAGS) $< -o $@
+$(OBJ_DIR)\Iterator\Client.obj: $(SRC_DIR)\Iterator\Client.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Iterator\ConcreteIterator.obj: $(SRC_DIR)\Iterator\ConcreteIterator.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Iterator\Iterator.obj: $(SRC_DIR)\Iterator\Iterator.c
+	$(CC) $(CFLAGS) /c $<
+$(OBJ_DIR)\Iterator\ConcreteAggregate.obj: $(SRC_DIR)\Iterator\ConcreteAggregate.c
+	$(CC) $(CFLAGS) /c $<
+
+#src/Input.c: 
+#src/Algorithm.c: 
+#src/BFS/Procedure.c: 
+#src/PA/Input.c:
+#src/PA/Output.c:
+#src/BFS/Record.c:
+#src/Output.c:
+#src/PA/Data.c:
+#src/PA/Tree.c:
+#src/PA/Data.c:
+#src/PA/List.c:
+#src/PA/Link.c:
+#src/PA/Arrow.c:
+#src/PA/Element.c:
+#src/PA/Count.c:
+#src/PA/Pair.c:
+#src/PA/Result.c:
+#src/PA/Series.c:
+#src/PA/Feature.c:
+#src/PA/Value.c:
+#src/PA/Resource.c:
+#src/Builder/Director.c:
+#src/Builder/Builder.c:
+#src/Builder/Product.c:
+#src/Builder/ConcreteBuilder.c:
+#src/PA/NormalTree.c:
+#src/PA/TransposeTree.c:
+#src/Adapter/Client.c:
+#src/Adapter/Target.c:
+#src/Adapter/Adapter.c:
+#src/Adapter/Adaptee.c:
+#src/PA/PADrawingEditor.c:
+#src/PA/PALine.c:
+#src/PA/PAShape.c:
+#src/PA/PATextView.c:
+#src/ArrayList/ArrayList.c:
+#src/ArrayList/ArrayListPosition.c:
+#src/Iterator/Client.c:
+#src/Iterator/ConcreteIterator.c:
+#src/Iterator/Iterator.c:
+#src/Iterator/ConcreteAggregate.c:
+#$(objects): obj/%.obj : src/%.c
+#   $(CC) -c $(CFLAGS) $< -o $@
+
+#install: installdirs
+
+#subdirs: $(SUBDIRS)
+#   for dir in $(SUBDIRS); do \
+        $(MAKE) -C $$dir; \
+    done
+
+installdirs: mkinstalldirs
+    $(srcdir)/mkinstalldirs $(DESTDIR)$(bindir) $(DESTDIR)$(datadir) \
+                $(DESTDIR)$(libdir) $(DESTDIR)$(infodir) \
+                $(DESTDIR)$(mandir)
+
+mkinstalldirs: $(srcdir)/mkinstalldirs
+
+#uninstall:
+#   cp . .
+
+#distclean:
+#   rm asm/*
+#   rm obj/*
+
+#dist:
+#   echo "dist"
+
+#check:
+#   echo "check"
+
+#installcheck:
+#   echo "installcheck"
+
+clean:
+	DEL $(SRC_DIR)\Input.cpp
+	DEL $(SRC_DIR)\Algorithm.cpp
+	DEL $(SRC_DIR)\BFS\Procedure.cpp
+	DEL $(SRC_DIR)\PA\Input.cpp
+	DEL $(SRC_DIR)\PA\Output.cpp
+	DEL $(SRC_DIR)\BFS\Record.cpp
+	DEL $(SRC_DIR)\Output.cpp
+	DEL $(SRC_DIR)\PA\Data.cpp
+	DEL $(SRC_DIR)\PA\Destination.cpp
+	DEL $(SRC_DIR)\PA\Tree.cpp
+#   DEL $(SRC_DIR)\PA\Data.cpp
+	DEL $(SRC_DIR)\PA\List.cpp
+	DEL $(SRC_DIR)\PA\Link.cpp
+	DEL $(SRC_DIR)\PA\Arrow.cpp
+	DEL $(SRC_DIR)\PA\Element.cpp
+	DEL $(SRC_DIR)\PA\Count.cpp
+	DEL $(SRC_DIR)\PA\Pair.cpp
+	DEL $(SRC_DIR)\PA\Result.cpp
+	DEL $(SRC_DIR)\PA\Series.cpp
+	DEL $(SRC_DIR)\PA\Status.cpp
+	DEL $(SRC_DIR)\PA\Feature.cpp
+	DEL $(SRC_DIR)\PA\Value.cpp
+	DEL $(SRC_DIR)\PA\Resource.cpp
+	DEL $(SRC_DIR)\Builder\Director.cpp
+	DEL $(SRC_DIR)\Builder\Builder.cpp
+	DEL $(SRC_DIR)\Builder\Product.cpp
+	DEL $(SRC_DIR)\Builder\ConcreteBuilder.cpp
+	DEL $(SRC_DIR)\PA\NormalTree.cpp
+	DEL $(SRC_DIR)\PA\TransposeTree.cpp
+	DEL $(SRC_DIR)\Adapter\Client.cpp
+	DEL $(SRC_DIR)\Adapter\Target.cpp
+	DEL $(SRC_DIR)\Adapter\Adapter.cpp
+	DEL $(SRC_DIR)\Adapter\Adaptee.cpp
+	DEL $(SRC_DIR)\PA\PADrawingEditor.cpp
+	DEL $(SRC_DIR)\PA\PALine.cpp
+	DEL $(SRC_DIR)\PA\PAShape.cpp
+	DEL $(SRC_DIR)\PA\PATextView.cpp
+	DEL $(SRC_DIR)\ArrayList\ArrayList.cpp
+	DEL $(SRC_DIR)\ArrayList\ArrayListPosition.cpp
+	DEL $(SRC_DIR)\Iterator\Client.cpp
+	DEL $(SRC_DIR)\Iterator\ConcreteIterator.cpp
+	DEL $(SRC_DIR)\Iterator\Iterator.cpp
+	DEL $(SRC_DIR)\Iterator\ConcreteAggregate.cpp
+	DEL $(SRC_DIR)\Input.asm
+	DEL $(SRC_DIR)\Algorithm.asm
+	DEL $(SRC_DIR)\BFS\Procedure.asm
+	DEL $(SRC_DIR)\PA\Input.asm
+	DEL $(SRC_DIR)\PA\Output.asm
+	DEL $(SRC_DIR)\BFS\Record.asm
+	DEL $(SRC_DIR)\Output.asm
+	DEL $(SRC_DIR)\PA\Data.asm
+	DEL $(SRC_DIR)\PA\Status.asm
+	DEL $(SRC_DIR)\PA\Destination.asm
+	DEL $(SRC_DIR)\PA\Tree.asm
+#   rm $(SRC_DIR)/PA\Data.asm
+	DEL $(SRC_DIR)\PA\List.asm
+	DEL $(SRC_DIR)\PA\Link.asm
+	DEL $(SRC_DIR)\PA\Arrow.asm
+	DEL $(SRC_DIR)\PA\Element.asm
+	DEL $(SRC_DIR)\PA\Count.asm
+	DEL $(SRC_DIR)\PA\Pair.asm
+	DEL $(SRC_DIR)\PA\Result.asm
+	DEL $(SRC_DIR)\PA\Series.asm
+	DEL $(SRC_DIR)\PA\Feature.asm
+	DEL $(SRC_DIR)\PA\Value.asm
+	DEL $(SRC_DIR)\PA\Resource.asm
+	DEL $(SRC_DIR)\Builder\Director.asm
+	DEL $(SRC_DIR)\Builder\Builder.asm
+	DEL $(SRC_DIR)\Builder\Product.asm
+	DEL $(SRC_DIR)\Builder\ConcreteBuilder.asm
+	DEL $(SRC_DIR)\PA\NormalTree.asm
+	DEL $(SRC_DIR)\PA\TransposeTree.asm
+	DEL $(SRC_DIR)\Adapter\Client.asm
+	DEL $(SRC_DIR)\Adapter\Target.asm
+	DEL $(SRC_DIR)\Adapter\Adapter.asm
+	DEL $(SRC_DIR)\Adapter\Adaptee.asm
+	DEL $(SRC_DIR)\PA\PADrawingEditor.asm
+	DEL $(SRC_DIR)\PA\PALine.asm
+	DEL $(SRC_DIR)\PA\PAShape.asm
+	DEL $(SRC_DIR)\PA\PATextView.asm
+	DEL $(SRC_DIR)\ArrayList\ArrayList.asm
+	DEL $(SRC_DIR)\ArrayList\ArrayListPosition.asm
+	DEL $(SRC_DIR)\Iterator\Client.asm
+	DEL $(SRC_DIR)\Iterator\ConcreteIterator.asm
+	DEL $(SRC_DIR)\Iterator\Iterator.asm
+	DEL $(SRC_DIR)\Iterator\ConcreteAggregate.asm
+	DEL $(OBJ_DIR)\Input.obj
+	DEL $(OBJ_DIR)\Algorithm.obj
+	DEL $(OBJ_DIR)\BFS\Procedure.obj
+	DEL $(OBJ_DIR)\BFS\Record.obj
+	DEL $(OBJ_DIR)\Output.obj
+	DEL $(OBJ_DIR)\PA\Data.obj
+	DEL $(OBJ_DIR)\PA\Tree.obj
+    #rm obj/PA.obj
+	DEL $(OBJ_DIR)\PA\List.obj
+	DEL $(OBJ_DIR)\PA\Input.obj
+	DEL $(OBJ_DIR)\PA\Output.obj
+	DEL $(OBJ_DIR)\PA\Link.obj
+	DEL $(OBJ_DIR)\PA\Arrow.obj
+	DEL $(OBJ_DIR)\PA\Element.obj
+	DEL $(OBJ_DIR)\PA\Status.obj
+	DEL $(OBJ_DIR)\PA\Count.obj
+	DEL $(OBJ_DIR)\PA\Pair.obj
+	DEL $(OBJ_DIR)\PA\Result.obj
+	DEL $(OBJ_DIR)\PA\Series.obj
+	DEL $(OBJ_DIR)\PA\Feature.obj
+	DEL $(OBJ_DIR)\PA\Value.obj
+	DEL $(OBJ_DIR)\PA\Resource.obj
+	DEL $(OBJ_DIR)\PA\Destination.obj
+	DEL $(OBJ_DIR)\Builder\Product.obj
+	DEL $(OBJ_DIR)\Builder\ConcreteBuilder.obj 
+	DEL $(OBJ_DIR)\Builder\Director.obj
+	DEL $(OBJ_DIR)\Builder\Builder.obj
+	DEL $(OBJ_DIR)\PA\NormalTree.obj
+	DEL $(OBJ_DIR)\PA\TransposeTree.obj
+#   rm $(OBJ_DIR)\PA\Product.obj
+	DEL $(OBJ_DIR)\Adapter\Client.obj
+	DEL $(OBJ_DIR)\Adapter\Target.obj
+	DEL $(OBJ_DIR)\Adapter\Adapter.obj
+	DEL $(OBJ_DIR)\Adapter\Adaptee.obj
+	DEL $(OBJ_DIR)\PA\PADrawingEditor.obj
+	DEL $(OBJ_DIR)\PA\PALine.obj
+	DEL $(OBJ_DIR)\PA\PAShape.obj
+	DEL $(OBJ_DIR)\PA\PATextView.obj
+	DEL $(OBJ_DIR)\ArrayList\ArrayList.obj
+#   rm $(OBJ_DIR)\ArrayList\ArrayListObject.obj
+	DEL $(OBJ_DIR)\Iterator\Client.obj
+	DEL $(OBJ_DIR)\Iterator\ConcreteIterator.obj
+	DEL $(OBJ_DIR)\Iterator\Iterator.obj
+	DEL $(OBJ_DIR)\Iterator\ConcreteAggregate.obj
+    #rm obj/Iterator/
+    #rm obj/Adapter/
+    #rm obj/ArrayList/
+    #rm obj/BFS/
+#rm objInput.obj
+#rm $(objects)
+#obj/Input.
+##include "includePAGrafProduct.h
+#@echo "clean $(pwd)"
+#   @echo "end of clean"
+
+run:
+    @echo "Running"
+.PHONY: build preprocess assemble compile 
+# input.asm: src/input.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# algorithm.asm: src/algorithm.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# bfsalgorithm.asm: src/bfsalgorithm.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# bfsinput.asm: src/bfsinput.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# bfsoutput.asm: src/bfsoutput.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# bfsresult.asm : src/bfsresult.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# output.asm : src/output.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# padata.asm : src/padata.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# pagraf.asm: src/pagraf.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# palista.asm: src/palista.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# pamuchie.asm: src/pamuchie.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# panod.asm: src/panod.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# papereche.asm: src/papereche.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# parezultat.asm: src/parezultat.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# pastare.asm: src/pastare.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# paneigh.asm: src/paneigh.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# patip.asm: src/patip.c 
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# paindex.asm: src/paindex.c 
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# paneigh.asm: src/paneigh.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# pasir.asm: src/pasir.c 
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# parezultat.asm: src/parezultat.c 
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/$@
+# pagrafnormal.asm: src/builder/pagrafnormal.c 
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/builder/$@
+# pagraftranspus.asm:  src/builder/pagraftranspus.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/builder/$@
+# padirector.asm:  src/builder/padirector.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/builder/$@
+# pagrafproduct.asm:  src/builder/pagrafproduct.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/builder/$@
+# pabuilder.asm:  src/builder/pabuilder.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/builder/$@
+
+# PADrawingEditor.asm: src/PA/PADrawingEditor.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# PALine.asm: src/PA/PALine.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# PAShape.asm: src/PA/PAShape.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# PATextView.asm: src/PA/PATextView.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+
+# client.asm: src/adapter/client.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# target.asm: src/adapter/target.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# adapter.asm: src/adapter/adapter.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# adaptee.asm: src/adapter/adaptee.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+# arraylist.asm: src/arraylist/arraylist.c
+#   CPATH=$(CPATH) $(CC) -S $^ -o asm/adapter/$@
+
+# input.obj: include/Input.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# algorithm.obj: include/Algorithm.h
+#   $(AS) -c asm/$^ -o obj/$@
+# bfsalgorithm.obj: include/BFSAlgorithm.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# bfsinput.obj: include/BFSInput.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# bfsoutput.obj: include/BFSOutput.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# bfsresult.obj: include/BFSResult.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# output.obj: include/Output.h 
+#   $(AS) -c asm/$^ -o /bj/$@
+# padata.obj: include/PAData.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# pagraf.obj: include/PAGraf.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# palista.obj: include/PALista.h  
+#   $(AS) -c asm/$^ -o obj/$@
+# pamuchie.obj: include/PAMuchie.h  
+#   $(AS) -c asm/$^ -o obj/$@
+# panod.obj: include/PANod.h
+#   $(AS) -c asm/$^ -o obj/$@
+# papereche.obj: include/PAPereche.h 
+#   $(AS) -c asm/$^ -o obj/$@
+# parezultat.obj : include/PARezultat.h
+#   $(AS) -c asm/$^ -o obj/$@
+# pastare.obj: include/PAStare.h
+#   $(AS) -c asm/$^ -o obj/$@
+# paneigh.obj: include/PANeigh.h
+#   $(AS) -c asm/$^ -o obj/$@
+# patip.obj: include/PATip.h
+#   $(AS) -c asm/$^ -o obj/$@
+# paindex.obj: include/PAIndex.h 
+#   $(AS) -c asm/$^ -o obj/$@
+
+# aggregate.obj: aggregate.asm 
+#   $(AS) -c asm/iterator/$^ -o obj/iterator/$@
+# client.obj: client.asm 
+#   $(AS) -c asm/iterator/$^ -o obj/iterator/$@
+# concreteaggregate.obj: concreteaggregate.asm 
+#   $(AS) -c asm/iterator/$^ -o obj/iterator/$@
+# concreteiterator.obj: concreteiterator.asm 
+#   $(AS) -c asm/iterator/$^ -o obj/iterator/$@
+# iterator.obj: iterator.asm 
+#   $(AS) -c asm/iterator/$^ -o obj/iterator/$@
+
+# pagrafnormal.obj: pagrafnormal.asm 
+#   $(AS) -c asm/builder/$^ -o obj/builder/$@
+# pagraftranspus.obj: pagraftranspus.asm 
+#   $(AS) -c asm/builder/$^ -o obj/builder/$@
+# padirector.obj: padirector.asm 
+#   $(AS) -c asm/builder/$^ -o obj/builder/$@
+# pagrafproduct.obj: pagrafproduct.asm 
+#   $(AS) -c asm/builder/$^ -o obj/builder/$@
+# pabuilder.obj: pabuilder.asm
+#   $(AS) -c asm/builder/$^ -o obj/builder/$@
+
+# PADrawingEditor.obj: 
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+# PALine.obj: PALine.asm 
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+# PAShape.obj: PAShape.asm
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+# PASTexthape.obj: patextshape.asm
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+# PATextView.obj: PATextView.asm 
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+    
+# client.obj: asm/adapter/client.asm
+#   $(AS) -c asm/adapter/$s^ -o obj/adapter/$@
+# target.obj: asm/adapter/target.asm
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+# adapter.obj: asm/adapter/adapter.asm
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+# adaptee.obj: asm/adapter/adaptee.asm
+#   $(AS) -c asm/adapter/$^ -o obj/adapter/$@
+    
+# arraylist.obj : arraylist_arraylist.asm
+#   $(AS) -c asm/arraylist/$^ -o obj/arraylist/$@
+
+#.PHONY: all install installdirs installcheck uinstall run distclean clean
